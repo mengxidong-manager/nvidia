@@ -1,0 +1,62 @@
+<div class="spec wob box row1">
+  <div class="lab hd">一台 G894 里有什么</div>
+  <div class="sg">
+    <div class="s"><b>8U</b><span>风冷整机</span></div>
+    <div class="s"><b>8 × B300</b><span>SXM，NVLink 1.8 TB/s</span></div>
+    <div class="s"><b>2 × Xeon 6</b><span>32 根 DDR5 DIMM</span></div>
+    <div class="s"><b>8 × 800G</b><span>OSFP，板载 CX-8</span></div>
+    <div class="s"><b>8 × NVMe</b><span>2.5" Gen5 热插拔</span></div>
+    <div class="s hot"><b>12 × 3000W</b><span>钛金冗余电源</span></div>
+    <div class="s"><b>27 个风扇</b><span>其中 GPU 托盘 15 个</span></div>
+    <div class="s"><b>2 个 MLAN</b><span>前后都插：前置优先</span></div>
+  </div>
+</div>
+
+<div class="g2">
+  <div class="bmc wob box">
+    <div class="lab hd">BMC 常用五条（ipmitool）</div>
+    <div class="c"><code>chassis status</code><span>电源和整机状态</span></div>
+    <div class="c"><code>sdr list</code><span>温度、风扇、电压一屏看完</span></div>
+    <div class="c"><code>fru print</code><span>型号、序列号</span></div>
+    <div class="c"><code>chassis identify 30</code><span>点亮 ID 灯 30 秒，现场找机器</span></div>
+    <div class="c"><code>chassis power cycle</code><span>远程断电再上电</span></div>
+    <p class="tip">完整写法：ipmitool -I lanplus -H &lt;BMC&gt; -U &lt;user&gt; -P &lt;pass&gt; …<br>每台 BMC 出厂密码唯一，首次登录立即改，标签照片不外传</p>
+  </div>
+  <div class="pw wob box">
+    <div class="lab hd">供电：看清输入电压</div>
+    <div class="pr"><b>220～240V AC / 240V DC</b><i>单电源 3002 W</i></div>
+    <div class="pr"><b>200～220V AC</b><i>2900 W</i></div>
+    <div class="pr bad"><b>115～127V AC</b><i>只有 1450 W</i></div>
+    <p class="tip">240V DC 输入仅限中国区<br>A / B 两路 PDU 分开接，换 PSU 前确认另一路在供电</p>
+    <div class="tag"><span>B300</span><span>R02</span><span>15U</span><span>PDUB</span></div>
+    <p class="tl">机型 · 机柜 · U 位 · 第几路 PDU</p>
+  </div>
+</div>
+
+<div class="g2">
+  <div class="btn wob box">
+    <div class="lab hd">前面板四个按钮</div>
+    <div class="b"><i class="k id">ID</i><div><b>定位灯</b><span>远程点亮，现场按它找到机器</span></div></div>
+    <div class="b"><i class="k nmi">NMI</i><div><b>不可屏蔽中断</b><span>系统卡死时触发内核 crash dump</span></div></div>
+    <div class="b"><i class="k rst">RST</i><div><b>硬件复位</b><span>先留 dump，再复位</span></div></div>
+    <div class="b"><i class="k pwr">PWR</i><div><b>电源</b><span>能远程就别现场按</span></div></div>
+  </div>
+  <div class="chk wob box">
+    <div class="lab hd">日常巡检六项</div>
+    <div class="ck">☐ 风扇墙卡扣无松动、无异响</div>
+    <div class="ck">☐ 12 个 PSU 灯全部正常</div>
+    <div class="ck">☐ 8 个 NVMe 盘位灯正常</div>
+    <div class="ck">☐ 8 个 OSFP 光模块在位，护线夹无脱落</div>
+    <div class="ck">☐ sdr list 无温度、风扇告警</div>
+    <div class="ck">☐ 布线标签清晰，与记录一致</div>
+  </div>
+</div>
+
+<div class="rules wob box">
+  <div class="lab hd">三条铁律</div>
+  <div class="rg">
+    <div class="rl"><svg class="i" width="42" height="42" viewBox="0 0 48 48"><circle cx="24" cy="20" r="9"/><path d="M20 32h8M21 37h6"/></svg><p>先点 ID 灯<br>再动手</p></div>
+    <div class="rl"><svg class="i" width="42" height="42" viewBox="0 0 48 48"><rect x="12" y="8" width="24" height="32" rx="3"/><path d="M24 16l-4 8h8l-4 8"/></svg><p>一次只换一个 PSU<br>先确认冗余</p></div>
+    <div class="rl"><svg class="i" width="42" height="42" viewBox="0 0 48 48"><path d="M8 24l14-14h16v16L24 40z"/><circle cx="31" cy="17" r="3"/></svg><p>改了线<br>当天改标签</p></div>
+  </div>
+</div>

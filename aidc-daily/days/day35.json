@@ -1,0 +1,11 @@
+{
+  "day": "35",
+  "title": "HGX B300 日常运维",
+  "subtitle": "以技嘉 G894 为例：认机器、用 BMC、管供电、做巡检",
+  "source": "参考：Gigabyte HGX B300 服务器运维手册 · 技嘉 G894-SD3-AAX7 官方规格 · ipmitool 手册",
+  "caption": "AIDC 每日一图 · Day 35｜HGX B300 日常运维 🖥️\n\n一台 G894：8U 风冷 / 8×B300 / 8×800G OSFP（CX-8）/ 8×NVMe / 12×3000W 钛金电源 / 27 个风扇\n\nBMC 常用：chassis status、sdr list、fru print、chassis identify 30、chassis power cycle\n\n供电看输入：220～240V 单电源 3002 W，115～127V 只有 1450 W\n\n前面板：ID 找机器，NMI 留 crash dump，再按 RST\n\n收藏备用 👇\n#HGX #B300 #AIInfra #AIDC",
+  "xhs": {
+    "title": "HGX B300服务器日常运维",
+    "body": "AIDC 每日一图 · Day 35\n\n以技嘉 G894（HGX B300 8 卡）为例，一张图看懂日常怎么管。\n\n🖥️ 一台机器里有什么\n8U 风冷，8 颗 B300 SXM，NVLink 1.8 TB/s\n双路 Xeon 6，32 根 DDR5\n8 个 800G OSFP（板载 CX-8）\n8 个 Gen5 NVMe 热插拔盘位\n12 个 3000W 钛金冗余电源，27 个风扇\n\n🔧 BMC 常用五条（ipmitool）\nchassis status：整机状态\nsdr list：温度、风扇、电压\nfru print：型号、序列号\nchassis identify 30：点亮 ID 灯 30 秒\nchassis power cycle：远程断电再上电\n每台 BMC 出厂密码唯一，首次登录立即改\n\n⚡ 供电看清输入电压\n220～240V：单电源 3002 W\n200～220V：2900 W\n115～127V：只有 1450 W\n240V DC 仅限中国区；A / B 两路 PDU 分开接\n\n🔘 前面板四个按钮\nID 定位灯 · NMI 留 crash dump · RST 复位 · PWR 电源\n\n✅ 日常巡检\n风扇墙、PSU 灯、NVMe 灯、OSFP 光模块、sdr 告警、布线标签\n\n三条铁律：\n· 先点 ID 灯再动手\n· 一次只换一个 PSU，先确认冗余\n· 改了线，当天改标签\n\n收藏备用 👇\n\n#服务器运维 #GPU服务器 #智算中心 #AI基础设施 #运维"
+  }
+}
